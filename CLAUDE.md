@@ -26,7 +26,7 @@ npm run dev                                   # http://localhost:5173
 
 ```bash
 pkill -f "uvicorn app.main:app"
-pkill -f "vite --port 5173"
+pkill -f "vite"
 # Optionally stop Ollama: brew services stop ollama
 ```
 
@@ -55,6 +55,14 @@ ollama list
 ```
 
 To use a different model, change `OLLAMA_MODEL` in `backend/.env`.
+
+## GitHub
+
+Repository: https://github.com/Shauntjh92/Analyst_AI_Dashboard
+
+## Known issues / fixes
+
+- **Vite proxy IPv6 mismatch:** Node.js resolves `localhost` to `::1` (IPv6) but uvicorn only binds to `127.0.0.1` (IPv4). The Vite proxy target in `frontend/vite.config.js` must use `http://127.0.0.1:8000`, not `http://localhost:8000`, or uploads through the browser will 500.
 
 ## Key constraints
 
